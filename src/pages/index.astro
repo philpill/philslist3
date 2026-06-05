@@ -1,0 +1,80 @@
+---
+
+import '../styles/global.css';
+
+// src/pages/index.astro
+import { GoogleSpreadsheet } from 'google-spreadsheet';
+
+const SPREADSHEET_ID = import.meta.env.GOOGLE_SHEET_ID;
+
+// 1. Initialize the document
+const doc = new GoogleSpreadsheet(SPREADSHEET_ID, {
+  apiKey: import.meta.env.GOOGLE_API_KEY // If using an API key for public sheets
+});
+
+// 2. Load the sheet info
+await doc.loadInfo(); 
+const sheet = doc.sheetsByIndex[1]; // Get the first sheet
+
+// 3. Fetch rows
+const rows = await sheet.getRows();
+
+// 4. Group rows by category
+const groupedByCategory = rows.reduce((acc: any, row) => {
+  const category = row.get('category');
+  if (!acc[category]) {
+    acc[category] = [];
+  }
+  acc[category].push(row);
+  return acc;
+}, {});
+
+
+
+
+// Sort categories alphabetically
+const sortedCategories = Object.keys(groupedByCategory).sort();
+
+console.log(sortedCategories);
+
+const food = groupedByCategory['food'] || [];
+
+console.log(food);
+
+const entertainment = groupedByCategory['entertainment'] || [];
+
+
+---
+<html lang="en" class="font-sans">
+  <head>
+    <title>Phil's List</title>
+  </head>
+  <body class="max-w-[800px] mx-auto border-l border-r border-gray-300 px-10 py-5 text-black bg-white">
+    <h1 class="text-2xl font-bold mb-4">
+        <a href="https://philslist.co.uk" class="no-underline hover:underline text-blue-600">Phil's List</a>
+    </h1>
+
+    <h2 class="text-xl font-semibold mt-6">Food and Drink</h2>
+    <ul class="list-none p-0">
+      {food.map((val: any) => (
+        <li class="leading-6">
+            <a href={val.get('website')} class="no-underline hover:underline text-blue-600">{val.get('name')}</a>
+            <span class="text-gray-600">, {val.get('location')}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">Entertainment</h2>
+    <ul class="list-none p-0">
+      {entertainment.map((val: any) => (
+        <li class="leading-6">
+            <a href={val.get('website')} class="no-underline hover:underline text-blue-600">{val.get('name')}</a>
+            <span class="text-gray-600">, {val.get('location')}</span>
+        </li>
+      ))}
+    </ul>
+
+    <iframe class="w-full h-[1080px] mt-6" src="https://www.google.com/maps/d/embed?mid=1ihh5Agq1Nfn6o-hsq7TMhC6wQGgXC8k&ehbc=2E312F" height="1080"></iframe>
+    <p class="mt-4">contact@philslist.co.uk</p>
+  </body>
+</html>
