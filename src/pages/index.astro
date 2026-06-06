@@ -50,24 +50,24 @@ const entertainment = groupedByCategory['entertainment'] || [];
     <title>Phil's List</title>
   </head>
   <body class="max-w-[800px] mx-auto border-l border-r border-gray-300 px-10 py-5 text-black bg-white">
-    <h1 class="text-2xl font-bold mb-4">
+    <h1 class="font-bold mb-4">
         <a href="https://philslist.co.uk" class="no-underline hover:underline text-blue-600">Phil's List</a>
     </h1>
 
-    <h2 class="text-xl font-semibold mt-6">Food and Drink</h2>
-    <ul class="list-none p-0">
+    <h2 class="font-semibold">Food and Drink</h2>
+    <ul class="list-none">
       {food.map((val: any) => (
-        <li class="leading-6">
+        <li class="">
             <a href={val.get('website')} class="no-underline hover:underline text-blue-600">{val.get('name')}</a>
             <span class="text-gray-600">, {val.get('location')}</span>
         </li>
       ))}
     </ul>
 
-    <h2 class="text-xl font-semibold mt-6">Entertainment</h2>
+    <h2 class="font-semibold mt-6">Entertainment</h2>
     <ul class="list-none p-0">
       {entertainment.map((val: any) => (
-        <li class="leading-6">
+        <li class="">
             <a href={val.get('website')} class="no-underline hover:underline text-blue-600">{val.get('name')}</a>
             <span class="text-gray-600">, {val.get('location')}</span>
         </li>
