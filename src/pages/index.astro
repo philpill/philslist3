@@ -49,12 +49,12 @@ const entertainment = groupedByCategory['entertainment'] || [];
   <head>
     <title>Phil's List</title>
   </head>
-  <body class="max-w-[800px] mx-auto border-l border-r border-gray-300 px-10 py-5 text-black bg-white">
+  <body class="max-w-[800px] border-l border-r border-gray-300 px-10 py-5 text-black bg-white">
     <h1 class="font-bold mb-4">
         <a href="https://philslist.co.uk" class="no-underline hover:underline text-blue-600">Phil's List</a>
     </h1>
 
-    <h2 class="font-semibold">Food and Drink</h2>
+    <h2 class="font-semibold mt-4">Food and Drink</h2>
     <ul class="list-none">
       {food.map((val: any) => (
         <li class="">
@@ -64,7 +64,7 @@ const entertainment = groupedByCategory['entertainment'] || [];
       ))}
     </ul>
 
-    <h2 class="font-semibold mt-6">Entertainment</h2>
+    <h2 class="font-semibold mt-4">Entertainment</h2>
     <ul class="list-none p-0">
       {entertainment.map((val: any) => (
         <li class="">
@@ -74,7 +74,7 @@ const entertainment = groupedByCategory['entertainment'] || [];
       ))}
     </ul>
 
-    <iframe class="w-full h-[1080px] mt-6" src="https://www.google.com/maps/d/embed?mid=1ihh5Agq1Nfn6o-hsq7TMhC6wQGgXC8k&ehbc=2E312F" height="1080"></iframe>
+    <iframe class="w-full h-[1080px] mt-4" src="https://www.google.com/maps/d/embed?mid=1ihh5Agq1Nfn6o-hsq7TMhC6wQGgXC8k&ehbc=2E312F" height="1080"></iframe>
     <p class="mt-4">contact@philslist.co.uk</p>
   </body>
 </html>
